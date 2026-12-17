@@ -4742,3 +4742,278 @@ body:has(#panier-lateral.ouvert) #tooltip-musique {
     }
 }
 
+
+/* =========================================
+   COMPTE À REBOURS — NOUVEL AN 2027
+   ========================================= */
+
+.compte-rebours-fetes[hidden] {
+    display: none !important;
+}
+
+.compte-rebours-fetes {
+    width: min(680px, 94%);
+    margin: 18px auto 28px;
+    padding: 22px 18px;
+    color: #fff8e9;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(56, 20, 42, 0.94), rgba(91, 25, 48, 0.91));
+    border: 1px solid rgba(212, 175, 55, 0.8);
+    border-radius: 14px;
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
+}
+
+#titre-compte-rebours {
+    margin: 0 0 18px;
+    color: #f0d58a;
+    font-size: clamp(17px, 3vw, 23px);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.compte-rebours-chiffres {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.compte-rebours-chiffres > div {
+    padding: 12px 5px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 9px;
+}
+
+.compte-rebours-chiffres strong {
+    display: block;
+    color: #e8c77a;
+    font-size: clamp(25px, 5vw, 38px);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.compte-rebours-chiffres span {
+    display: block;
+    margin-top: 6px;
+    color: #fff4dc;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#message-compte-rebours {
+    margin: 17px 0 0;
+    color: #f0d58a;
+    font-size: 15px;
+    font-style: italic;
+}
+
+@media (max-width: 480px) {
+    .compte-rebours-fetes {
+        padding: 17px 10px;
+        margin-top: 14px;
+    }
+
+    .compte-rebours-chiffres {
+        gap: 5px;
+    }
+
+    .compte-rebours-chiffres > div {
+        padding: 10px 2px;
+    }
+
+    .compte-rebours-chiffres span {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+}
+
+
+/* CORRECTION VISIBILITÉ DU COMPTE À REBOURS */
+#accueil .compte-rebours-fetes {
+    display: block !important;
+    position: relative;
+    z-index: 2;
+    width: min(720px, 94%) !important;
+    margin: 24px auto 30px !important;
+    padding: 25px 20px !important;
+    background: linear-gradient(135deg, rgba(42, 8, 29, 0.97), rgba(91, 15, 48, 0.97)) !important;
+    border: 2px solid #D4AF37 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 0 25px rgba(212,175,55,.45), inset 0 0 18px rgba(212,175,55,.08) !important;
+    color: #fff !important;
+    opacity: 1 !important;
+}
+
+#accueil #titre-compte-rebours {
+    color: #F5D98B !important;
+    font-size: clamp(19px, 3vw, 26px) !important;
+    font-weight: 700 !important;
+    text-shadow: 0 2px 8px #000 !important;
+    margin: 0 0 20px !important;
+}
+
+#accueil .compte-rebours-chiffres > div {
+    background: rgba(15, 5, 12, .75) !important;
+    border: 1px solid #D4AF37 !important;
+    border-radius: 10px !important;
+    padding: 15px 5px !important;
+}
+
+#accueil .compte-rebours-chiffres strong {
+    color: #FFD978 !important;
+    font-size: clamp(30px, 5vw, 46px) !important;
+    font-weight: 800 !important;
+    text-shadow: 0 0 12px rgba(212,175,55,.45) !important;
+}
+
+#accueil .compte-rebours-chiffres span {
+    color: #FFFFFF !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+#accueil #message-compte-rebours {
+    color: #F5D98B !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    text-shadow: 0 2px 6px #000 !important;
+    margin-top: 20px !important;
+}
+
+@media (max-width: 480px) {
+    #accueil .compte-rebours-fetes {
+        padding: 18px 10px !important;
+    }
+
+    #accueil .compte-rebours-chiffres {
+        gap: 5px !important;
+    }
+
+    #accueil .compte-rebours-chiffres > div {
+        padding: 12px 2px !important;
+    }
+}
+
+
+/* PALETTE FINALE — COMPTE À REBOURS PRESTIGE */
+#accueil .compte-rebours-fetes {
+    background: #260817 !important;
+    border: 2px solid #D4AF37 !important;
+    box-shadow: 0 0 25px rgba(212,175,55,.55) !important;
+}
+
+#accueil #titre-compte-rebours {
+    color: #FFD978 !important;
+    text-shadow: 0 0 10px rgba(212,175,55,.5) !important;
+}
+
+#accueil .compte-rebours-chiffres > div {
+    background: #16040D !important;
+    border-color: #D4AF37 !important;
+}
+
+#accueil .compte-rebours-chiffres strong {
+    color: #FFD978 !important;
+    text-shadow: 0 0 12px rgba(212,175,55,.65) !important;
+}
+
+#accueil .compte-rebours-chiffres span {
+    color: #FFF8E9 !important;
+}
+
+#accueil #message-compte-rebours {
+    color: #FFD978 !important;
+}
+
+/* THÈME IVOIRE CLAIR — COMPTE À REBOURS PRESTIGE */
+#accueil .compte-rebours-fetes {
+    background: rgba(255, 248, 236, 0.97) !important;
+    border: 2px solid #D4AF37 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25) !important;
+    color: #382333 !important;
+    opacity: 1 !important;
+}
+
+#accueil #titre-compte-rebours {
+    color: #6D071A !important;
+    text-shadow: none !important;
+    font-weight: 700 !important;
+}
+
+#accueil .compte-rebours-chiffres > div {
+    background: #FFFFFF !important;
+    border: 1px solid #D4AF37 !important;
+    border-radius: 10px !important;
+}
+
+#accueil .compte-rebours-chiffres strong {
+    color: #382333 !important;
+    text-shadow: none !important;
+    font-weight: 800 !important;
+}
+
+#accueil .compte-rebours-chiffres span {
+    color: #6D071A !important;
+    font-weight: 700 !important;
+}
+
+#accueil #message-compte-rebours {
+    color: #6D071A !important;
+    text-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+/* COMPTE À REBOURS — VERSION COMPACTE */
+#accueil .compte-rebours-fetes {
+    width: min(760px, 94%) !important;
+    padding: 12px 18px !important;
+    margin: 10px auto 12px !important;
+}
+
+#accueil #titre-compte-rebours {
+    font-size: 19px !important;
+    margin: 0 0 10px !important;
+}
+
+#accueil .compte-rebours-chiffres {
+    gap: 8px !important;
+}
+
+#accueil .compte-rebours-chiffres > div {
+    padding: 7px 4px !important;
+}
+
+#accueil .compte-rebours-chiffres strong {
+    font-size: 30px !important;
+}
+
+#accueil .compte-rebours-chiffres span {
+    font-size: 9px !important;
+    margin-top: 3px !important;
+}
+
+#accueil #message-compte-rebours {
+    font-size: 14px !important;
+    margin: 9px 0 0 !important;
+}
+
+@media (max-width: 600px) {
+    #accueil .compte-rebours-fetes {
+        padding: 10px 7px !important;
+    }
+
+    #accueil #titre-compte-rebours {
+        font-size: 16px !important;
+    }
+
+    #accueil .compte-rebours-chiffres strong {
+        font-size: 23px !important;
+    }
+}
+
+
+/* PRIORITÉ AU MASQUAGE AUTOMATIQUE DU COMPTEUR */
+#accueil .compte-rebours-fetes[hidden] {
+    display: none !important;
+}
