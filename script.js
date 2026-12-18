@@ -1104,3 +1104,153 @@ function afficherMessageRetour(){
         initialiserMenuMobile();
     }
 })();
+
+// =====================================================
+// PARTAGE DES PRODUITS - LE PRESTIGE
+// =====================================================
+
+(function () {
+    function creerLienProduit(carte, nom) {
+        const slug = nom
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+
+        const id = "produit-" + slug;
+
+        carte.id = carte.id || id;
+
+        return window.location.origin +
+            window.location.pathname +
+            "#" + carte.id;
+    }
+
+    async function copierLien(lien, bouton) {
+        try {
+            await navigator.clipboard.writeText(lien);
+        } catch (erreur) {
+            const zone = document.createElement("textarea");
+            zone.value = lien;
+            document.body.appendChild(zone);
+            zone.select();
+            document.execCommand("copy");
+            zone.remove();
+        }
+
+        const texteInitial = bouton.textContent;
+        bouton.textContent = "✓ Lien copié";
+        setTimeout(function () {
+            bouton.textContent = texteInitial;
+        }, 2000);
+    }
+
+    function initialiserPartageProduits() {
+        const produits = document.querySelectorAll(
+            "#catalogue .produits .carte"
+        );
+
+        produits.forEach(function (carte) {
+            if (carte.dataset.partageInitialise === "oui") return;
+
+            const nomElement = carte.querySelector(".contenu h3");
+            const prixElement = carte.querySelector(".prix strong");
+            const actions = carte.querySelector(".actions");
+
+            if (!nomElement || !actions) return;
+
+            carte.dataset.partageInitialise = "oui";
+
+            const nom = nomElement.textContent.trim();
+            const prix = prixElement ? prixElement.textContent.trim() : "";
+            const lien = creerLienProduit(carte, nom);
+            const message = "Découvrez " + nom +
+                (prix ? " au prix de " + prix : "") +
+                " chez Le Prestige Vins et Spiritueux : " + lien;
+
+            const bouton = document.createElement("button");
+            bouton.type = "button";
+            bouton.className = "btn-partager-produit";
+            bouton.textContent = "↗ Partager";
+            bouton.setAttribute("aria-label", "Partager " + nom);
+            bouton.setAttribute("aria-expanded", "false");
+
+            const choix = document.createElement("div");
+            choix.className = "menu-partage-produit";
+            choix.hidden = true;
+
+            const whatsapp = document.createElement("button");
+            whatsapp.type = "button";
+            whatsapp.textContent = "WhatsApp";
+            whatsapp.addEventListener("click", function () {
+                window.open(
+                    "https://wa.me/?text=" + encodeURIComponent(message),
+                    "_blank",
+                    "noopener"
+                );
+                choix.hidden = true;
+                bouton.setAttribute("aria-expanded", "false");
+            });
+
+            const copier = document.createElement("button");
+            copier.type = "button";
+            copier.textContent = "Copier le lien";
+            copier.addEventListener("click", async function () {
+                await copierLien(lien, copier);
+            });
+
+            const natif = document.createElement("button");
+            natif.type = "button";
+            natif.textContent = "Autres partages";
+            natif.addEventListener("click", async function () {
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: nom,
+                            text: message,
+                            url: lien
+                        });
+                        choix.hidden = true;
+                        bouton.setAttribute("aria-expanded", "false");
+                    } catch (erreur) {
+                        if (erreur.name !== "AbortError") {
+                            console.error("Partage impossible :", erreur);
+                        }
+                    }
+                } else {
+                    await copierLien(lien, natif);
+                }
+            });
+
+            choix.append(whatsapp, copier, natif);
+            actions.append(bouton, choix);
+
+            bouton.addEventListener("click", function () {
+                const etaitOuvert = !choix.hidden;
+
+                document.querySelectorAll(".menu-partage-produit").forEach(function (menu) {
+                    menu.hidden = true;
+                });
+                document.querySelectorAll(".btn-partager-produit").forEach(function (b) {
+                    b.setAttribute("aria-expanded", "false");
+                });
+
+                choix.hidden = etaitOuvert;
+                bouton.setAttribute("aria-expanded", String(!etaitOuvert));
+            });
+        });
+
+        console.log("Partage des produits initialisé.");
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialiserPartageProduits,
+            { once: true }
+        );
+    } else {
+        initialiserPartageProduits();
+    }
+})();

@@ -5017,3 +5017,89 @@ body:has(#panier-lateral.ouvert) #tooltip-musique {
 #accueil .compte-rebours-fetes[hidden] {
     display: none !important;
 }
+
+/* =====================================================
+   PARTAGE DES PRODUITS - LE PRESTIGE
+===================================================== */
+
+.actions .btn-partager-produit {
+    background: #F8F2F4;
+    color: #4A0013;
+    border: 1px solid #D4AF37;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.actions .btn-partager-produit:hover {
+    background: #4A0013;
+    color: #D4AF37;
+}
+
+.menu-partage-produit {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: #F8F2F4;
+    border: 1px solid #D4AF37;
+    border-radius: 8px;
+}
+
+.actions .menu-partage-produit button {
+    width: 100%;
+    min-height: 42px;
+    background: #4A0013;
+    color: #FFFFFF;
+    border: 1px solid #D4AF37;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.actions .menu-partage-produit button:hover {
+    background: #6D071A;
+    color: #D4AF37;
+}
+
+
+
+/* Menu de partage flottant : ne modifie pas la hauteur des cartes */
+#catalogue .carte .actions {
+    position: relative;
+}
+
+#catalogue .carte .menu-partage-produit {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: calc(100% - 4px);
+    z-index: 50;
+    width: auto;
+    box-sizing: border-box;
+    box-shadow: 0 8px 24px rgba(56, 35, 51, 0.22);
+}
+
+#catalogue .carte .menu-partage-produit[hidden] {
+    display: none !important;
+}
+
+/* Position du menu de partage sous le bouton */
+#catalogue .carte .menu-partage-produit {
+    top: calc(100% + 8px);
+    bottom: auto;
+}
+
+/* Afficher le menu flottant sans être coupé par la carte */
+#catalogue .carte:has(.menu-partage-produit:not([hidden])) {
+    overflow: visible !important;
+    z-index: 100;
+}
+
+/* Menu de partage : ouverture vers le haut */
+#catalogue .carte .menu-partage-produit {
+    top: auto !important;
+    bottom: calc(100% + 8px) !important;
+}
