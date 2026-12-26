@@ -309,9 +309,9 @@
         if (!compte) return;
 
         compte.hidden = false;
-        titre.textContent = "Bonne année 2027";
+        titre.textContent = "Une année d'exception";
         if (chiffres) chiffres.style.display = "none";
-        message.textContent = "L’excellence se célèbre. Merci de votre fidélité.";
+        message.textContent = "À l'image des plus grands crus, que 2027 révèle ses plus belles notes, ses plus belles émotions et ses plus beaux instants. Bonne année 2027 !";
     }
 
     // ============================================
